@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Counselor Profile{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Edit Your Profile</h2>
+                </div>
+                <div class="card-body">
+                    <form action="{{ url_for('update_counselor_profile') }}" method="POST">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h4>Basic Information</h4>
+                                <div class="form-group">
+                                    <label for="username">Username:</label>
+                                    <input type="text" id="username" name="username" class="form-control" value="{{ profile[0] }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email:</label>
+                                    <input type="email" id="email" name="email" class="form-control" value="{{ profile[1] }}" readonly>
+                                    <small class="text-muted">Email cannot be changed</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number:</label>
+                                    <input type="tel" id="phone" name="phone" class="form-control" value="{{ profile[2] }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gender">Gender:</label>
+                                    <select id="gender" name="gender" class="form-control" required>
+                                        <option value="Male" {% if profile[3] == 'Male' %}selected{% endif %}>Male</option>
+                                        <option value="Female" {% if profile[3] == 'Female' %}selected{% endif %}>Female</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="age">Age:</label>
+                                    <input type="number" id="age" name="age" class="form-control" value="{{ profile[4] }}" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h4>Professional Information</h4>
+                                <div class="form-group">
+                                    <label for="qualifications">Qualifications:</label>
+                                    <input type="text" id="qualifications" name="qualifications" class="form-control" value="{{ counselor_details[0] if counselor_details else '' }}" required>
+                                    <small class="text-muted">e.g., PhD in Psychology, Licensed Therapist</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="specialization">Specialization:</label>
+                                    <input type="text" id="specialization" name="specialization" class="form-control" value="{{ counselor_details[1] if counselor_details else '' }}" required>
+                                    <small class="text-muted">e.g., Anxiety, Depression, Trauma</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                            <a href="{{ url_for('counselor_dashboard') }}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container text-center">
+    <div class="jumbotron">
+        <h1 class="display-4">Welcome, {{ session['username'] }}!</h1>
+        <p class="lead">We're glad to have you here. What would you like to do today?</p>
+        <hr class="my-4">
+        <div class="d-flex justify-content-center">
+            <a class="btn btn-primary btn-lg mx-2" href="{{ url_for('profile') }}" role="button">View Profile</a>
+            <a class="btn btn-success btn-lg mx-2" href="{{ url_for('assessment') }}" role="button">Take Assessment</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">My Profile</h5>
+                <p class="card-text">View and manage your profile information.</p>
+                <a href="{{ url_for('profile') }}" class="btn btn-info">Go to Profile</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Assessment History</h5>
+                <p class="card-text">Review your past assessment results to track your progress over time.</p>
+                <a href="{{ url_for('assessment_results') }}" class="btn btn-info">View Results</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

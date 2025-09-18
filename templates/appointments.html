@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="card mt-4">
+        <div class="card-header">
+            <h2>Book a New Appointment</h2>
+        </div>
+        <div class="card-body">
+            <form action="{{ url_for('appointments') }}" method="POST">
+                <div class="form-group">
+                    <label for="counselor_id">Select Counselor:</label>
+                    <select id="counselor_id" name="counselor_id" class="form-control" required>
+                        <option value="" selected disabled>-- Please choose a counselor --</option>
+                        {% for doctor in doctors %}
+                            <option value="{{ doctor[0] }}">{{ doctor[1] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointment_date">Appointment Date:</label>
+                    <input type="date" id="appointment_date" name="appointment_date" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Book Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header">
+            <h2>Your Appointments</h2>
+        </div>
+        <div class="card-body">
+            {% if appointments %}
+                <ul class="list-group">
+                    {% for appointment in appointments %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Counselor: {{ appointment[3] }}</strong>
+                                <br>
+                                <small>
+                                    {% if appointment[1] %}
+                                        {{ appointment[1].strftime('%A, %B %d, %Y') }}
+                                    {% else %}
+                                        Unknown date
+                                    {% endif %}
+                                </small>
+                            </div>
+                            <div>
+                                <span class="badge badge-primary badge-pill mr-2">{{ appointment[2] }}</span>
+                                
+                                {% if appointment[1] and appointment[1] < today %}
+                                    {% if appointment[4] %}
+                                        <a href="#" class="btn btn-secondary btn-sm disabled" aria-disabled="true">Feedback Given</a>
+                                    {% else %}
+                                        <a href="{{ url_for('leave_feedback', appointment_id=appointment[0]) }}" class="btn btn-info btn-sm">Leave Feedback</a>
+                                    {% endif %}
+                                {% endif %}
+
+                                <form action="{{ url_for('delete_appointment', appointment_id=appointment[0]) }}" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                                </form>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>You have no scheduled appointments.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}User Profile{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="card mt-4">
+        <div class="card-header">
+            <h2>View Profile</h2>
+        </div>
+        <div class="card-body">
+            {% if profile %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>User ID:</strong> {{ profile[5] }}</p>
+                        <p><strong>Name:</strong> {{ profile[0] }}</p>
+                        <p><strong>Email:</strong> {{ profile[1] }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Phone:</strong> {{ profile[2] }}</p>
+                        <p><strong>Gender:</strong> {{ profile[3] }}</p>
+                        <p><strong>Age:</strong> {{ profile[4] }}</p>
+                    </div>
+                </div>
+            {% else %}
+                <p>No profile information found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header">
+            <h2>Manage Profile</h2>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">Edit your profile information below:</p>
+            {% if profile %}
+                <form action="{{ url_for('update_profile') }}" method="POST">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><strong>User ID:</strong></label>
+                                <input type="text" class="form-control" value="{{ profile[5] }}" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><strong>Email:</strong></label>
+                                <input type="email" class="form-control" value="{{ profile[1] }}" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><strong>Name:</strong></label>
+                                <input type="text" name="username" class="form-control" value="{{ profile[0] }}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><strong>Phone:</strong></label>
+                                <input type="text" name="phone" class="form-control" value="{{ profile[2] }}" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><strong>Gender:</strong></label>
+                                <select name="gender" class="form-control" required>
+                                    <option value="Male" {% if profile[3] == 'Male' %}selected{% endif %}>Male</option>
+                                    <option value="Female" {% if profile[3] == 'Female' %}selected{% endif %}>Female</option>
+                                    <option value="Other" {% if profile[3] == 'Other' %}selected{% endif %}>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><strong>Age:</strong></label>
+                                <input type="number" name="age" class="form-control" value="{{ profile[4] }}" min="1" max="120" required>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+            {% else %}
+                <p>No profile information found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header">
+            <h2>Account Settings</h2>
+        </div>
+        <div class="card-body">
+            <a href="{{ url_for('change_password') }}" class="btn btn-primary">Change Password</a>
+            <form action="{{ url_for('delete_account') }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to permanently delete your account? This action cannot be undone.');">
+                <button type="submit" class="btn btn-danger">Delete Account</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('assessment') }}" class="btn btn-info btn-lg">Test Your Mental Health</a>
+    </div>
+</div>
+{% endblock %}

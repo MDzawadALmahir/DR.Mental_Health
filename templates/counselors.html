@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Our Counselors{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="text-center mb-4">
+        <h2>Meet Our Counselors</h2>
+        <p class="lead">Our dedicated team of professionals is here to support you.</p>
+    </div>
+    <div class="row">
+        {% for counselor in counselors %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ counselor[1] }}</h5>
+                    <p class="card-text">
+                        <span class="badge badge-success">{{ counselor[2] }}</span>
+                    </p>
+                    <p class="card-text">
+                        <strong>Qualifications:</strong><br>
+                        <small class="text-muted">{{ counselor[3] }}</small>
+                    </p>
+                    <p class="card-text">
+                        <strong>Specialization:</strong><br>
+                        <small class="text-muted">{{ counselor[4] }}</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %} 

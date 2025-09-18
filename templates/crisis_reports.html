@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Crisis Reports{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="card mt-4">
+        <div class="card-header">
+            <h2>Your Crisis Report History</h2>
+        </div>
+        <div class="card-body">
+            {% if reports %}
+                <ul class="list-group">
+                    {% for report in reports %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Reported on:</strong> 
+                                {% if report[0] %}
+                                    {{ report[0].strftime('%A, %B %d, %Y') }}
+                                {% else %}
+                                    Unknown date
+                                {% endif %}
+                            </div>
+                            <span class="badge badge-warning badge-pill">{{ report[1] }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>You have no crisis reports on file.</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <a href="{{ url_for('assessment') }}" class="btn btn-danger btn-lg">Test Your Mental Health</a>
+    </div>
+</div>
+{% endblock %} 

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Take Assessment{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="card mt-4">
+        <div class="card-header">
+            <h2>Mental Health Self-Assessment</h2>
+        </div>
+        <div class="card-body">
+            <form action="{{ url_for('assessment') }}" method="POST">
+                {% for question in questions %}
+                <div class="form-group mb-4">
+                    <label><strong>{{ loop.index }}. {{ question.text }}</strong></label>
+                    {% for option, points in question.options %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="{{ question.id }}" id="{{ question.id }}_{{ loop.index }}_{{ loop.index0 }}" value="{{ points }}" required>
+                        <label class="form-check-label" for="{{ question.id }}_{{ loop.index }}_{{ loop.index0 }}">
+                            {{ option }}
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary btn-block">Submit Assessment</button>
+            </form>
+            <div class="mt-3 text-muted text-center">
+                <small>Score range: 10 (worst) to 40 (best). Higher is better.</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
